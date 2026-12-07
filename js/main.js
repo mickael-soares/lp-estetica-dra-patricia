@@ -125,4 +125,20 @@ document.addEventListener('DOMContentLoaded', () => {
       if (e.key === 'ArrowRight') renderLightbox(currentIndex + 1);
     });
   }
+
+  // Oculta o botão flutuante do WhatsApp ao chegar no rodapé
+  const whatsappFloatBtn = document.getElementById('whatsapp-float-btn');
+  const footer = document.querySelector('footer');
+  if (whatsappFloatBtn && footer && 'IntersectionObserver' in window) {
+    const footerObserver = new IntersectionObserver(
+      (entries) => {
+        const isFooterVisible = entries[0].isIntersecting;
+        whatsappFloatBtn.classList.toggle('opacity-0', isFooterVisible);
+        whatsappFloatBtn.classList.toggle('pointer-events-none', isFooterVisible);
+        whatsappFloatBtn.classList.toggle('scale-90', isFooterVisible);
+      },
+      { threshold: 0.05 }
+    );
+    footerObserver.observe(footer);
+  }
 });

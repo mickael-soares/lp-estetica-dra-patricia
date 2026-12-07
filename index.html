@@ -98,16 +98,16 @@
   <!-- Estilos Customizados -->
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body class="bg-brand-cream text-brand-dark font-sans antialiased selection:bg-brand-gold selection:text-white">
+<body class="bg-brand-cream text-brand-dark font-sans antialiased selection:bg-brand-gold selection:text-white overflow-x-hidden">
 
   <!-- Header -->
   <header class="fixed top-0 left-0 right-0 z-50 bg-brand-cream/90 backdrop-blur-md border-b border-brand-sand/50">
-    <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between gap-6">
-      <a href="#" class="flex items-center gap-3 font-serif text-lg lg:text-xl font-semibold tracking-wide text-brand-dark shrink-0 whitespace-nowrap">
-        <img src="assets/logo-pbm-mark.png" alt="Logo PBM - Dra. Patrícia Botelho Marandola" class="h-11 w-auto shrink-0">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-2 sm:gap-6">
+      <a href="#" class="flex items-center gap-2 sm:gap-3 font-serif text-base sm:text-lg lg:text-xl font-semibold tracking-wide text-brand-dark shrink-0 whitespace-nowrap">
+        <img src="assets/logo-pbm-mark.png" alt="Logo PBM - Dra. Patrícia Botelho Marandola" class="h-9 sm:h-11 w-auto shrink-0">
         <span>
           Dra. Patrícia Botelho
-          <span class="block text-[11px] font-sans tracking-widest uppercase text-brand-gold font-normal">Estética Avançada</span>
+          <span class="block text-[10px] sm:text-[11px] font-sans tracking-widest uppercase text-brand-gold font-normal">Estética Avançada</span>
         </span>
       </a>
 
@@ -122,25 +122,38 @@
         <a href="#localizacao" class="hover:text-brand-gold transition-colors">Localização</a>
       </nav>
 
-      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
-        <a href="https://www.instagram.com/drapatriciabotelhomarandola/" target="_blank" rel="noopener noreferrer" class="p-2 text-brand-dark/70 hover:text-brand-gold transition-colors" title="Instagram @drapatriciabotelhomarandola" aria-label="Instagram @drapatriciabotelhomarandola">
+      <div class="flex items-center gap-1 sm:gap-3 shrink-0">
+        <a href="https://www.instagram.com/drapatriciabotelhomarandola/" target="_blank" rel="noopener noreferrer" class="p-1.5 sm:p-2 text-brand-dark/70 hover:text-brand-gold transition-colors" title="Instagram @drapatriciabotelhomarandola" aria-label="Instagram @drapatriciabotelhomarandola">
           <svg class="w-5 h-5 fill-none stroke-current" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
             <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
             <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
             <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
           </svg>
         </a>
-        <a href="https://www.facebook.com/patricia.anjos.773/" target="_blank" rel="noopener noreferrer" class="p-2 text-brand-dark/70 hover:text-brand-gold transition-colors" title="Facebook Patrícia Botelho Marandola" aria-label="Facebook Patrícia Botelho Marandola">
+        <a href="https://www.facebook.com/patricia.anjos.773/" target="_blank" rel="noopener noreferrer" class="p-1.5 sm:p-2 text-brand-dark/70 hover:text-brand-gold transition-colors" title="Facebook Patrícia Botelho Marandola" aria-label="Facebook Patrícia Botelho Marandola">
           <svg class="w-5 h-5 fill-none stroke-current" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
           </svg>
         </a>
-        <a href="https://wa.me/5565996149878?text=Olá!%20Gostaria%20de%20agendar%20uma%20avaliação." target="_blank" class="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 bg-brand-gold hover:bg-brand-goldHover text-white text-xs sm:text-sm font-medium rounded-full shadow-sm hover:shadow transition-all">
+        <a href="https://wa.me/5565996149878?text=Olá!%20Gostaria%20de%20agendar%20uma%20avaliação." target="_blank" class="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-2 sm:py-2.5 bg-brand-gold hover:bg-brand-goldHover text-white text-xs sm:text-sm font-medium rounded-full shadow-sm hover:shadow transition-all">
           <i data-lucide="calendar" class="w-4 h-4"></i>
-          <span>Agendar</span>
+          <span class="hidden sm:inline">Agendar</span>
         </a>
+        <button id="mobile-menu-btn" type="button" class="lg:hidden p-1.5 sm:p-2 text-brand-dark/80 hover:text-brand-gold transition-colors" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-menu">
+          <i data-lucide="menu" class="w-6 h-6"></i>
+        </button>
       </div>
     </div>
+
+    <!-- Mobile Nav -->
+    <nav id="mobile-menu" class="hidden lg:hidden bg-brand-cream/95 backdrop-blur-md border-t border-brand-sand/40 px-6 py-4 space-y-3 text-sm font-medium text-brand-dark/85">
+      <a href="#sobre" class="block py-1.5 hover:text-brand-gold transition-colors">Sobre</a>
+      <a href="#tratamentos" class="block py-1.5 hover:text-brand-gold transition-colors">Tratamentos</a>
+      <a href="#resultados" class="block py-1.5 hover:text-brand-gold transition-colors">Resultados</a>
+      <a href="#diferenciais" class="block py-1.5 hover:text-brand-gold transition-colors">Diferenciais</a>
+      <a href="#faq" class="block py-1.5 hover:text-brand-gold transition-colors">Dúvidas</a>
+      <a href="#localizacao" class="block py-1.5 hover:text-brand-gold transition-colors">Localização</a>
+    </nav>
   </header>
 
   <!-- Hero Section -->
@@ -150,7 +163,7 @@
         <span class="inline-block text-xs font-semibold uppercase tracking-widest text-brand-gold bg-brand-nude/80 px-3 py-1 rounded-full">
           Cuidado & Naturalidade
         </span>
-        <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl text-brand-dark leading-tight">
+        <h1 class="font-serif text-3xl sm:text-5xl lg:text-6xl text-brand-dark leading-tight">
           Realce sua beleza com sofisticação e harmonia.
         </h1>
         <p class="text-brand-muted text-base sm:text-lg leading-relaxed max-w-lg mx-auto md:mx-0">
@@ -169,7 +182,7 @@
         </div>
       </div>
 
-      <div class="relative mx-auto max-w-sm md:max-w-md">
+      <div class="relative w-full mx-auto max-w-sm md:max-w-md">
         <div class="aspect-[4/5] rounded-3xl overflow-hidden bg-brand-nude border-8 border-white shadow-2xl relative group">
           <img src="assets/dra-patricia-hero-clean.jpg" alt="Dra. Patrícia Botelho Marandola - Estética Avançada e Ozonioterapia" class="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-700">
         </div>
@@ -313,7 +326,7 @@
         <p class="text-brand-muted text-sm sm:text-base">Confira alguns dos casos realizados no consultório pela Dra. Patrícia Botelho.</p>
       </div>
 
-      <div class="grid md:grid-cols-3 gap-8">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
         <!-- Caso 1: Rinomodelação -->
         <div class="bg-white rounded-2xl overflow-hidden border border-brand-sand/60 shadow-sm hover:shadow-md transition-all group">
           <button
@@ -450,7 +463,7 @@
         <p class="text-brand-muted text-sm sm:text-base">O carinho e a satisfação de quem confiou em nosso cuidado.</p>
       </div>
 
-      <div class="grid md:grid-cols-3 gap-8">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
         <div class="p-6 rounded-2xl bg-brand-cream border border-brand-sand/60 space-y-4">
           <div class="flex text-amber-400 gap-1">
             <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
@@ -692,7 +705,7 @@
 
   <!-- Lightbox de Resultados -->
   <div id="resultado-lightbox" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
-    <div class="relative w-full max-w-5xl bg-brand-cream rounded-2xl overflow-hidden shadow-2xl border border-brand-sand/40">
+    <div class="relative w-full max-w-5xl max-h-[92vh] overflow-y-auto bg-brand-cream rounded-2xl shadow-2xl border border-brand-sand/40">
       <button id="lightbox-close" type="button" aria-label="Fechar ampliação" class="absolute top-3 right-3 z-10 w-10 h-10 rounded-full bg-brand-dark/80 hover:bg-brand-dark text-white flex items-center justify-center transition-colors">
         <i data-lucide="x" class="w-5 h-5"></i>
       </button>

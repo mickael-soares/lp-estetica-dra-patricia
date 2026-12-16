@@ -4,38 +4,55 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
-  <title>Simulação Atendimento Automático — Dra. Patrícia Botelho</title>
+  <title>Simulação Instagram + WhatsApp — Dra. Patrícia Botelho</title>
   <link rel="icon" type="image/png" href="assets/logo-pbm-mark.png">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background: #e9e4dc; min-height: 100dvh; display: flex; align-items: center; justify-content: center; padding: 12px; }
-    .phone { width: 100%; max-width: 400px; height: min(720px, calc(100dvh - 24px)); background: #efeae2; border-radius: 26px; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.22); display: flex; flex-direction: column; border: 5px solid #1c1917; }
-    .header { background: #075e54; color: #fff; padding: 14px 16px; display: flex; align-items: center; gap: 12px; }
+    body { background: #e9e4dc; min-height: 100dvh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 12px; gap: 10px; }
+    .tabs { display: flex; gap: 8px; background: #fff; padding: 5px; border-radius: 999px; box-shadow: 0 4px 14px rgba(0,0,0,0.08); }
+    .tab-btn { border: none; padding: 8px 16px; border-radius: 999px; font-size: 13px; font-weight: 600; cursor: pointer; background: transparent; color: #57534e; transition: 0.2s; }
+    .tab-btn.active-wa { background: #075e54; color: #fff; }
+    .tab-btn.active-ig { background: linear-gradient(45deg, #f09433, #dc2743, #bc1888); color: #fff; }
+    .phone { width: 100%; max-width: 400px; height: min(670px, calc(100dvh - 80px)); background: #efeae2; border-radius: 26px; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.22); display: flex; flex-direction: column; border: 5px solid #1c1917; }
+    .header { color: #fff; padding: 14px 16px; display: flex; align-items: center; gap: 12px; transition: 0.2s; }
+    .header.wa { background: #075e54; }
+    .header.ig { background: linear-gradient(90deg, #833ab4, #fd1d1d, #fcb045); }
     .avatar { width: 40px; height: 40px; border-radius: 50%; background: #c5a880; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; color: #1c1917; flex-shrink: 0; }
     .header-info h1 { font-size: 15px; font-weight: 600; }
-    .header-info span { font-size: 11px; color: #cce5e1; }
+    .header-info span { font-size: 11px; opacity: 0.9; }
     .chat { flex: 1; padding: 14px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
-    .msg { max-width: 86%; padding: 9px 12px; border-radius: 10px; font-size: 13.5px; line-height: 1.45; white-space: pre-line; box-shadow: 0 1px 1px rgba(0,0,0,0.08); }
-    .bot { background: #ffffff; align-self: flex-start; border-top-left-radius: 2px; color: #1f2937; }
+    .chat.ig-bg { background: #ffffff; }
+    .msg { max-width: 86%; padding: 9px 12px; border-radius: 12px; font-size: 13.5px; line-height: 1.45; white-space: pre-line; box-shadow: 0 1px 2px rgba(0,0,0,0.08); }
+    .bot { background: #ffffff; align-self: flex-start; border-top-left-radius: 2px; color: #1f2937; border: 1px solid #f0ece5; }
+    .chat.ig-bg .bot { background: #f3f4f6; border: none; }
     .user { background: #d9fdd3; align-self: flex-end; border-top-right-radius: 2px; color: #111827; }
+    .chat.ig-bg .user { background: #6366f1; color: #fff; }
+    .system-note { align-self: center; font-size: 11px; color: #57534e; background: rgba(255,255,255,0.85); padding: 4px 10px; border-radius: 99px; border: 1px solid #e5e7eb; text-align: center; }
     .tag { display: inline-block; margin-top: 6px; font-size: 11px; background: #fef3c7; color: #92400e; padding: 2px 8px; border-radius: 99px; font-weight: 600; }
     .quick-replies { padding: 10px 12px; background: #f6f4ef; border-top: 1px solid #ddd6cc; display: flex; flex-wrap: wrap; gap: 6px; }
     .quick-btn { background: #fff; border: 1px solid #075e54; color: #075e54; padding: 7px 11px; border-radius: 999px; font-size: 12px; font-weight: 600; cursor: pointer; transition: 0.15s; }
     .quick-btn:hover, .quick-btn:active { background: #075e54; color: #fff; }
+    .quick-btn.ig-btn { border-color: #bc1888; color: #bc1888; }
+    .quick-btn.ig-btn:hover { background: #bc1888; color: #fff; }
     .reset-bar { background: #f0ece5; padding: 8px 12px; text-align: center; border-top: 1px solid #ddd6cc; }
     .reset-btn { background: none; border: none; color: #57534e; font-size: 12px; cursor: pointer; text-decoration: underline; }
   </style>
 </head>
 <body>
+  <div class="tabs">
+    <button id="tab-ig" class="tab-btn active-ig" onclick="switchMode('ig')">Instagram Direct</button>
+    <button id="tab-wa" class="tab-btn" onclick="switchMode('wa')">WhatsApp (12 Procedimentos)</button>
+  </div>
+
   <div class="phone">
-    <div class="header">
+    <div id="header" class="header ig">
       <div class="avatar">PBM</div>
       <div class="header-info">
-        <h1>Dra. Patrícia Botelho</h1>
-        <span>online agora • Simulação Automática</span>
+        <h1 id="header-title">@drapatriciabotelhomarandola</h1>
+        <span id="header-sub">Instagram Direct • Automação</span>
       </div>
     </div>
-    <div id="chat" class="chat"></div>
+    <div id="chat" class="chat ig-bg"></div>
     <div id="replies" class="quick-replies"></div>
     <div class="reset-bar">
       <button class="reset-btn" onclick="startSim()">↺ Reiniciar simulação</button>
@@ -45,16 +62,44 @@
   <script>
     const chat = document.getElementById('chat');
     const replies = document.getElementById('replies');
+    const header = document.getElementById('header');
+    const headerTitle = document.getElementById('header-title');
+    const headerSub = document.getElementById('header-sub');
+    const tabIg = document.getElementById('tab-ig');
+    const tabWa = document.getElementById('tab-wa');
 
-    const treatments = {
-      '1': { name: 'Rinomodelação', tag: '#Rinomodelacao', desc: 'Correção do dorso e elevação da ponta com ácido hialurônico, sem cirurgia e retorno imediato.' },
-      '2': { name: 'Lábios dos Sonhos', tag: '#Labios', desc: 'Contorno anatômico, hidratação e volume proporcional respeitando seus traços naturais.' },
-      '3': { name: 'Botox Preventivo', tag: '#Botox', desc: 'Suavização de rugas na testa, glabela e olhos preservando sua expressão natural (duração média de 3 a 5 meses).' },
-      '4': { name: 'Bioestimuladores de Colágeno', tag: '#Colageno', desc: 'Estímulo natural de firmeza facial e corporal com produtos certificados pela Anvisa.' },
-      '5': { name: 'Ozonioterapia Integrativa', tag: '#Ozonioterapia', desc: 'Regeneração celular, melhora da circulação e potencialização dos resultados estéticos.' }
-    };
-
+    let mode = 'ig';
     let selected = null;
+
+    const categories = {
+      '1': {
+        name: 'Harmonização Facial',
+        items: [
+          { name: 'Rinomodelação', tag: '#Rinomodelacao', desc: 'Correção do dorso e elevação da ponta com ácido hialurônico, sem cirurgia.' },
+          { name: 'Lábios dos Sonhos', tag: '#Labios', desc: 'Contorno anatômico, hidratação e volume proporcional.' },
+          { name: 'Preenchimento Malar / Mento / Olheiras', tag: '#Preenchimento', desc: 'Equilíbrio de proporções faciais com naturalidade.' },
+          { name: 'Remoção de Papada', tag: '#Papada', desc: 'Definição de contorno mandibular e redução de volume submentoniano.' }
+        ]
+      },
+      '2': {
+        name: 'Rejuvenescimento & Colágeno',
+        items: [
+          { name: 'Botox Preventivo', tag: '#Botox', desc: 'Suavização de linhas na testa, glabela e olhos (3 a 5 meses).' },
+          { name: 'Bioestimuladores de Colágeno', tag: '#Colageno', desc: 'Firmeza facial e corporal com estímulo natural de colágeno.' },
+          { name: 'Flacidez Pós-Emagrecimento', tag: '#PosEmagrecimento', desc: 'Sustentação facial personalizada após perda de peso.' },
+          { name: 'Skinbooster / Hidratação Profunda', tag: '#Skinbooster', desc: 'Viço, elasticidade e melhora de linhas finas.' }
+        ]
+      },
+      '3': {
+        name: 'Ozonioterapia & Integrativa',
+        items: [
+          { name: 'Ozonioterapia Facial & Capilar', tag: '#Ozonioterapia', desc: 'Regeneração celular, oxigenação e estímulo tecidual.' },
+          { name: 'Ozonioterapia Corporal', tag: '#OzonioCorporal', desc: 'Melhora da circulação e potencialização metabólica.' },
+          { name: 'Protocolos de Acne & Manchas', tag: '#Pele', desc: 'Renovação cutânea e uniformização do tom da pele.' },
+          { name: 'Avaliação Integrativa Personalizada', tag: '#Avaliacao', desc: 'Plano completo combinado para sua necessidade.' }
+        ]
+      }
+    };
 
     function addMsg(text, who, tagText) {
       const div = document.createElement('div');
@@ -69,60 +114,124 @@
       chat.scrollTop = chat.scrollHeight;
     }
 
+    function addNote(text) {
+      const div = document.createElement('div');
+      div.className = 'system-note';
+      div.textContent = text;
+      chat.appendChild(div);
+      chat.scrollTop = chat.scrollHeight;
+    }
+
     function setButtons(items) {
       replies.innerHTML = '';
       items.forEach(item => {
         const btn = document.createElement('button');
-        btn.className = 'quick-btn';
+        btn.className = 'quick-btn' + (mode === 'ig' && !item.waStyle ? ' ig-btn' : '');
         btn.textContent = item.label;
         btn.onclick = item.onClick;
         replies.appendChild(btn);
       });
     }
 
-    function showMainMenu() {
+    // --- INSTAGRAM FLOW ---
+    function startIg() {
+      addNote('Paciente comentou "EU QUERO" no anúncio do Instagram');
+      setTimeout(() => {
+        addNote('Robô respondeu no comentário: "Te chamei no Direct! 💛"');
+        addMsg(
+          'Oi! Vi seu comentário no meu post sobre Harmonização e Estética ✨\n\nQual área você gostaria de melhorar hoje?\n\n1️⃣ Harmonização Facial (Nariz, Lábios...)\n2️⃣ Rejuvenescimento (Botox, Colágeno...)\n3️⃣ Ozonioterapia & Pele',
+          'bot',
+          'Lead capturado do Instagram'
+        );
+        setButtons([
+          { label: '1 • Harmonização', onClick: () => igPick('Harmonização Facial', '#IG_Harmonizacao') },
+          { label: '2 • Rejuvenescimento', onClick: () => igPick('Rejuvenescimento & Botox', '#IG_Botox') },
+          { label: '3 • Ozonioterapia', onClick: () => igPick('Ozonioterapia', '#IG_Ozonio') }
+        ]);
+      }, 350);
+    }
+
+    function igPick(label, tag) {
+      addMsg(label, 'user');
+      setTimeout(() => {
+        addMsg(
+          'Excelente escolha! Para te enviar valores, explicar o protocolo da Dra. Patrícia e já verificar horários livres em Cuiabá, toque abaixo para continuar no nosso WhatsApp:',
+          'bot',
+          'Etiqueta: ' + tag
+        );
+        setButtons([
+          { label: '📲 Continuar no WhatsApp →', waStyle: true, onClick: () => switchMode('wa', label) }
+        ]);
+      }, 300);
+    }
+
+    // --- WHATSAPP FLOW (12 PROCEDIMENTOS EM 3 CATEGORIAS) ---
+    function startWa(fromIgTopic) {
+      if (fromIgTopic) {
+        addNote('Veio do Instagram interessada em: ' + fromIgTopic);
+        addMsg('Olá! Vim do Instagram sobre ' + fromIgTopic + '.', 'user');
+      } else {
+        addMsg('Olá! Vi o anúncio e gostaria de saber mais.', 'user');
+      }
+      setTimeout(showWaCategories, 300);
+    }
+
+    function showWaCategories() {
       addMsg(
-        'Olá! Seja bem-vinda à clínica da Dra. Patrícia Botelho Marandola ✨\n\nQual procedimento você gostaria de conhecer hoje?\n\n1️⃣ Rinomodelação\n2️⃣ Lábios dos Sonhos\n3️⃣ Botox Preventivo\n4️⃣ Bioestimuladores de Colágeno\n5️⃣ Ozonioterapia Integrativa',
+        'Olá! Seja bem-vinda à clínica da Dra. Patrícia Botelho ✨\n\nTemos 12 protocolos organizados por objetivo. Escolha uma categoria:\n\n1️⃣ Harmonização Facial (4 opções)\n2️⃣ Rejuvenescimento & Colágeno (4 opções)\n3️⃣ Ozonioterapia & Pele (4 opções)',
         'bot'
       );
       setButtons([
-        { label: '1 • Rinomodelação', onClick: () => pickTreatment('1') },
-        { label: '2 • Lábios', onClick: () => pickTreatment('2') },
-        { label: '3 • Botox', onClick: () => pickTreatment('3') },
-        { label: '4 • Colágeno', onClick: () => pickTreatment('4') },
-        { label: '5 • Ozônio', onClick: () => pickTreatment('5') }
+        { label: '1 • Harmonização', onClick: () => pickCategory('1') },
+        { label: '2 • Rejuvenescimento', onClick: () => pickCategory('2') },
+        { label: '3 • Ozônio & Pele', onClick: () => pickCategory('3') }
       ]);
     }
 
-    function pickTreatment(key) {
-      selected = treatments[key];
-      addMsg(key + ' - ' + selected.name, 'user');
+    function pickCategory(catKey) {
+      const cat = categories[catKey];
+      addMsg(catKey + ' - ' + cat.name, 'user');
+      setTimeout(() => {
+        const list = cat.items.map((it, i) => (i + 1) + '️⃣ ' + it.name).join('\n');
+        addMsg('*' + cat.name + '*\nQual procedimento você deseja conhecer?\n\n' + list, 'bot');
+        setButtons(
+          cat.items.map((it, i) => ({
+            label: (i + 1) + ' • ' + it.name.split(' ')[0],
+            onClick: () => pickTreatment(it)
+          })).concat([{ label: '0 • Categorias', onClick: showWaCategories }])
+        );
+      }, 280);
+    }
+
+    function pickTreatment(item) {
+      selected = item;
+      addMsg(item.name, 'user');
       setTimeout(() => {
         addMsg(
-          '✨ ' + selected.name + '\n' + selected.desc + '\n\nComo posso te ajudar agora?\n\n1️⃣ Valores e pagamento\n2️⃣ Agendar avaliação\n0️⃣ Voltar ao menu',
+          '✨ ' + item.name + '\n' + item.desc + '\n\nComo posso te ajudar agora?\n\n1️⃣ Valores e pagamento\n2️⃣ Agendar avaliação\n0️⃣ Voltar às categorias',
           'bot',
-          'Etiqueta aplicada: ' + selected.tag
+          'CRM Etiqueta: ' + item.tag
         );
         setButtons([
           { label: '1 • Valores', onClick: showPrice },
           { label: '2 • Agendar', onClick: askSchedule },
-          { label: '0 • Menu', onClick: () => { addMsg('0', 'user'); setTimeout(showMainMenu, 250); } }
+          { label: '0 • Categorias', onClick: showWaCategories }
         ]);
-      }, 300);
+      }, 280);
     }
 
     function showPrice() {
       addMsg('1 - Valores e pagamento', 'user');
       setTimeout(() => {
         addMsg(
-          'Os valores variam conforme a avaliação personalizada da Dra. Patrícia para garantir naturalidade e segurança.\n\nParcelamos no cartão e temos condições especiais na avaliação. Quer ver os horários disponíveis?',
+          'Os valores variam conforme a avaliação personalizada da Dra. Patrícia para garantir naturalidade e segurança.\n\nParcelamos no cartão e temos condições especiais na avaliação. Quer agendar?',
           'bot'
         );
         setButtons([
           { label: '2 • Agendar avaliação', onClick: askSchedule },
-          { label: '0 • Voltar ao menu', onClick: () => { addMsg('0', 'user'); setTimeout(showMainMenu, 250); } }
+          { label: '0 • Categorias', onClick: showWaCategories }
         ]);
-      }, 300);
+      }, 280);
     }
 
     function askSchedule() {
@@ -133,30 +242,48 @@
           { label: 'Manhã', onClick: () => finishSchedule('Manhã') },
           { label: 'Tarde', onClick: () => finishSchedule('Tarde') }
         ]);
-      }, 300);
+      }, 280);
     }
 
     function finishSchedule(period) {
       addMsg(period, 'user');
       setTimeout(() => {
         addMsg(
-          'Obrigada! Sua solicitação para ' + selected.name + ' (' + period + ') foi registrada.\n\nNossa equipe já recebeu seu contato e vai te confirmar o horário em instantes! 💛',
+          'Obrigada! Sua solicitação para ' + selected.name + ' (' + period + ') foi registrada.\n\nNossa equipe já recebeu seu contato e vai confirmar o horário em instantes! 💛',
           'bot',
-          'Notificação enviada para a clínica (' + selected.tag + ' • #ProntaParaAgendar)'
+          'CRM: ' + selected.tag + ' • #ProntaParaAgendar'
         );
-        setButtons([
-          { label: 'Testar outro tratamento', onClick: showMainMenu }
-        ]);
-      }, 300);
+        setButtons([{ label: 'Testar outro procedimento', onClick: showWaCategories }]);
+      }, 280);
+    }
+
+    function switchMode(newMode, fromTopic) {
+      mode = newMode;
+      chat.innerHTML = '';
+      if (mode === 'ig') {
+        header.className = 'header ig';
+        headerTitle.textContent = '@drapatriciabotelhomarandola';
+        headerSub.textContent = 'Instagram Direct • Automação';
+        chat.className = 'chat ig-bg';
+        tabIg.className = 'tab-btn active-ig';
+        tabWa.className = 'tab-btn';
+        startIg();
+      } else {
+        header.className = 'header wa';
+        headerTitle.textContent = 'Dra. Patrícia Botelho';
+        headerSub.textContent = 'WhatsApp • 12 Procedimentos';
+        chat.className = 'chat';
+        tabWa.className = 'tab-btn active-wa';
+        tabIg.className = 'tab-btn';
+        startWa(fromTopic);
+      }
     }
 
     function startSim() {
-      chat.innerHTML = '';
-      addMsg('Olá! Vi o anúncio e gostaria de saber mais.', 'user');
-      setTimeout(showMainMenu, 350);
+      switchMode(mode);
     }
 
-    startSim();
+    switchMode('ig');
   </script>
 </body>
 </html>

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Simulação Atendimento Automático — Dra. Patrícia Botelho</title>
+  <link rel="icon" type="image/png" href="assets/logo-pbm-mark.png">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: #e9e4dc; min-height: 100dvh; display: flex; align-items: center; justify-content: center; padding: 12px; }
+    .phone { width: 100%; max-width: 400px; height: min(720px, calc(100dvh - 24px)); background: #efeae2; border-radius: 26px; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.22); display: flex; flex-direction: column; border: 5px solid #1c1917; }
+    .header { background: #075e54; color: #fff; padding: 14px 16px; display: flex; align-items: center; gap: 12px; }
+    .avatar { width: 40px; height: 40px; border-radius: 50%; background: #c5a880; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; color: #1c1917; flex-shrink: 0; }
+    .header-info h1 { font-size: 15px; font-weight: 600; }
+    .header-info span { font-size: 11px; color: #cce5e1; }
+    .chat { flex: 1; padding: 14px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+    .msg { max-width: 86%; padding: 9px 12px; border-radius: 10px; font-size: 13.5px; line-height: 1.45; white-space: pre-line; box-shadow: 0 1px 1px rgba(0,0,0,0.08); }
+    .bot { background: #ffffff; align-self: flex-start; border-top-left-radius: 2px; color: #1f2937; }
+    .user { background: #d9fdd3; align-self: flex-end; border-top-right-radius: 2px; color: #111827; }
+    .tag { display: inline-block; margin-top: 6px; font-size: 11px; background: #fef3c7; color: #92400e; padding: 2px 8px; border-radius: 99px; font-weight: 600; }
+    .quick-replies { padding: 10px 12px; background: #f6f4ef; border-top: 1px solid #ddd6cc; display: flex; flex-wrap: wrap; gap: 6px; }
+    .quick-btn { background: #fff; border: 1px solid #075e54; color: #075e54; padding: 7px 11px; border-radius: 999px; font-size: 12px; font-weight: 600; cursor: pointer; transition: 0.15s; }
+    .quick-btn:hover, .quick-btn:active { background: #075e54; color: #fff; }
+    .reset-bar { background: #f0ece5; padding: 8px 12px; text-align: center; border-top: 1px solid #ddd6cc; }
+    .reset-btn { background: none; border: none; color: #57534e; font-size: 12px; cursor: pointer; text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="phone">
+    <div class="header">
+      <div class="avatar">PBM</div>
+      <div class="header-info">
+        <h1>Dra. Patrícia Botelho</h1>
+        <span>online agora • Simulação Automática</span>
+      </div>
+    </div>
+    <div id="chat" class="chat"></div>
+    <div id="replies" class="quick-replies"></div>
+    <div class="reset-bar">
+      <button class="reset-btn" onclick="startSim()">↺ Reiniciar simulação</button>
+    </div>
+  </div>
+
+  <script>
+    const chat = document.getElementById('chat');
+    const replies = document.getElementById('replies');
+
+    const treatments = {
+      '1': { name: 'Rinomodelação', tag: '#Rinomodelacao', desc: 'Correção do dorso e elevação da ponta com ácido hialurônico, sem cirurgia e retorno imediato.' },
+      '2': { name: 'Lábios dos Sonhos', tag: '#Labios', desc: 'Contorno anatômico, hidratação e volume proporcional respeitando seus traços naturais.' },
+      '3': { name: 'Botox Preventivo', tag: '#Botox', desc: 'Suavização de rugas na testa, glabela e olhos preservando sua expressão natural (duração média de 3 a 5 meses).' },
+      '4': { name: 'Bioestimuladores de Colágeno', tag: '#Colageno', desc: 'Estímulo natural de firmeza facial e corporal com produtos certificados pela Anvisa.' },
+      '5': { name: 'Ozonioterapia Integrativa', tag: '#Ozonioterapia', desc: 'Regeneração celular, melhora da circulação e potencialização dos resultados estéticos.' }
+    };
+
+    let selected = null;
+
+    function addMsg(text, who, tagText) {
+      const div = document.createElement('div');
+      div.className = 'msg ' + who;
+      div.textContent = text;
+      if (tagText) {
+        const span = document.createElement('div');
+        span.innerHTML = '<span class="tag">' + tagText + '</span>';
+        div.appendChild(span);
+      }
+      chat.appendChild(div);
+      chat.scrollTop = chat.scrollHeight;
+    }
+
+    function setButtons(items) {
+      replies.innerHTML = '';
+      items.forEach(item => {
+        const btn = document.createElement('button');
+        btn.className = 'quick-btn';
+        btn.textContent = item.label;
+        btn.onclick = item.onClick;
+        replies.appendChild(btn);
+      });
+    }
+
+    function showMainMenu() {
+      addMsg(
+        'Olá! Seja bem-vinda à clínica da Dra. Patrícia Botelho Marandola ✨\n\nQual procedimento você gostaria de conhecer hoje?\n\n1️⃣ Rinomodelação\n2️⃣ Lábios dos Sonhos\n3️⃣ Botox Preventivo\n4️⃣ Bioestimuladores de Colágeno\n5️⃣ Ozonioterapia Integrativa',
+        'bot'
+      );
+      setButtons([
+        { label: '1 • Rinomodelação', onClick: () => pickTreatment('1') },
+        { label: '2 • Lábios', onClick: () => pickTreatment('2') },
+        { label: '3 • Botox', onClick: () => pickTreatment('3') },
+        { label: '4 • Colágeno', onClick: () => pickTreatment('4') },
+        { label: '5 • Ozônio', onClick: () => pickTreatment('5') }
+      ]);
+    }
+
+    function pickTreatment(key) {
+      selected = treatments[key];
+      addMsg(key + ' - ' + selected.name, 'user');
+      setTimeout(() => {
+        addMsg(
+          '✨ ' + selected.name + '\n' + selected.desc + '\n\nComo posso te ajudar agora?\n\n1️⃣ Valores e pagamento\n2️⃣ Agendar avaliação\n0️⃣ Voltar ao menu',
+          'bot',
+          'Etiqueta aplicada: ' + selected.tag
+        );
+        setButtons([
+          { label: '1 • Valores', onClick: showPrice },
+          { label: '2 • Agendar', onClick: askSchedule },
+          { label: '0 • Menu', onClick: () => { addMsg('0', 'user'); setTimeout(showMainMenu, 250); } }
+        ]);
+      }, 300);
+    }
+
+    function showPrice() {
+      addMsg('1 - Valores e pagamento', 'user');
+      setTimeout(() => {
+        addMsg(
+          'Os valores variam conforme a avaliação personalizada da Dra. Patrícia para garantir naturalidade e segurança.\n\nParcelamos no cartão e temos condições especiais na avaliação. Quer ver os horários disponíveis?',
+          'bot'
+        );
+        setButtons([
+          { label: '2 • Agendar avaliação', onClick: askSchedule },
+          { label: '0 • Voltar ao menu', onClick: () => { addMsg('0', 'user'); setTimeout(showMainMenu, 250); } }
+        ]);
+      }, 300);
+    }
+
+    function askSchedule() {
+      addMsg('2 - Quero agendar avaliação', 'user');
+      setTimeout(() => {
+        addMsg('Perfeito! Qual o melhor período para você?\n\n1️⃣ Manhã\n2️⃣ Tarde', 'bot');
+        setButtons([
+          { label: 'Manhã', onClick: () => finishSchedule('Manhã') },
+          { label: 'Tarde', onClick: () => finishSchedule('Tarde') }
+        ]);
+      }, 300);
+    }
+
+    function finishSchedule(period) {
+      addMsg(period, 'user');
+      setTimeout(() => {
+        addMsg(
+          'Obrigada! Sua solicitação para ' + selected.name + ' (' + period + ') foi registrada.\n\nNossa equipe já recebeu seu contato e vai te confirmar o horário em instantes! 💛',
+          'bot',
+          'Notificação enviada para a clínica (' + selected.tag + ' • #ProntaParaAgendar)'
+        );
+        setButtons([
+          { label: 'Testar outro tratamento', onClick: showMainMenu }
+        ]);
+      }, 300);
+    }
+
+    function startSim() {
+      chat.innerHTML = '';
+      addMsg('Olá! Vi o anúncio e gostaria de saber mais.', 'user');
+      setTimeout(showMainMenu, 350);
+    }
+
+    startSim();
+  </script>
+</body>
+</html>

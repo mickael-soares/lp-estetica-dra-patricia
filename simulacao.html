@@ -41,7 +41,7 @@
 <body>
   <div class="tabs">
     <button id="tab-ig" class="tab-btn active-ig" onclick="switchMode('ig')">Instagram Direct</button>
-    <button id="tab-wa" class="tab-btn" onclick="switchMode('wa')">WhatsApp (12 Procedimentos)</button>
+    <button id="tab-wa" class="tab-btn" onclick="switchMode('wa')">WhatsApp (Procedimentos)</button>
   </div>
 
   <div class="phone">
@@ -73,30 +73,29 @@
 
     const categories = {
       '1': {
-        name: 'Harmonização Facial',
+        name: 'Facial & Harmonização',
         items: [
-          { name: 'Rinomodelação', tag: '#Rinomodelacao', desc: 'Correção do dorso e elevação da ponta com ácido hialurônico, sem cirurgia.' },
-          { name: 'Lábios dos Sonhos', tag: '#Labios', desc: 'Contorno anatômico, hidratação e volume proporcional.' },
-          { name: 'Preenchimento Malar / Mento / Olheiras', tag: '#Preenchimento', desc: 'Equilíbrio de proporções faciais com naturalidade.' },
-          { name: 'Remoção de Papada', tag: '#Papada', desc: 'Definição de contorno mandibular e redução de volume submentoniano.' }
+          { name: 'Harmonização Facial / Rinomodelação / Lábios', tag: '#Harmonizacao', desc: 'Rinomodelação, preenchimento labial, mandíbula, mento e tratamento de olheiras com naturalidade.' },
+          { name: 'Toxina Botulínica / Bruxismo / Sudorese', tag: '#Botox', desc: 'Suavização de linhas de expressão, alívio do bruxismo e controle de sudorese excessiva.' },
+          { name: 'Bioestimuladores / Fios / Skinbooster', tag: '#Colageno', desc: 'Estímulo natural de colágeno, firmeza dérmica e hidratação profunda.' },
+          { name: 'Microagulhamento / Poros / Melasma', tag: '#Pele', desc: 'Renovação cutânea, fechamento de poros e protocolos para uniformização de melasma.' }
         ]
       },
       '2': {
-        name: 'Rejuvenescimento & Colágeno',
+        name: 'Corporal',
         items: [
-          { name: 'Botox Preventivo', tag: '#Botox', desc: 'Suavização de linhas na testa, glabela e olhos (3 a 5 meses).' },
-          { name: 'Bioestimuladores de Colágeno', tag: '#Colageno', desc: 'Firmeza facial e corporal com estímulo natural de colágeno.' },
-          { name: 'Flacidez Pós-Emagrecimento', tag: '#PosEmagrecimento', desc: 'Sustentação facial personalizada após perda de peso.' },
-          { name: 'Skinbooster / Hidratação Profunda', tag: '#Skinbooster', desc: 'Viço, elasticidade e melhora de linhas finas.' }
+          { name: 'Tratamento Lipedema', tag: '#Lipedema', desc: 'Protocolos integrativos personalizados para cuidado e melhora do lipedema.' },
+          { name: 'Flacidez Corporal', tag: '#Flacidez', desc: 'Bioestímulo e tecnologias para firmeza e sustentação da pele corporal.' },
+          { name: 'Enzimas Abdômen', tag: '#Enzimas', desc: 'Protocolo enzimático direcionado para redução de gordura localizada abdominal.' },
+          { name: 'Remodelação Glútea', tag: '#Gluteos', desc: 'Contorno, firmeza e melhora do aspecto da região glútea com naturalidade.' }
         ]
       },
       '3': {
-        name: 'Ozonioterapia & Integrativa',
+        name: 'Ozonioterapia & Soroterapia',
         items: [
-          { name: 'Ozonioterapia Facial & Capilar', tag: '#Ozonioterapia', desc: 'Regeneração celular, oxigenação e estímulo tecidual.' },
-          { name: 'Ozonioterapia Corporal', tag: '#OzonioCorporal', desc: 'Melhora da circulação e potencialização metabólica.' },
-          { name: 'Protocolos de Acne & Manchas', tag: '#Pele', desc: 'Renovação cutânea e uniformização do tom da pele.' },
-          { name: 'Avaliação Integrativa Personalizada', tag: '#Avaliacao', desc: 'Plano completo combinado para sua necessidade.' }
+          { name: 'Ozonioterapia Medicinal e Estética', tag: '#Ozonioterapia', desc: 'Regeneração celular, oxigenação tecidual e potencialização de resultados estéticos e de saúde.' },
+          { name: 'Soroterapia (Reposição & Imunidade)', tag: '#Soroterapia', desc: 'Reposição de nutrientes e suporte direcionado para fortalecimento da imunidade.' },
+          { name: 'Avaliação Integrativa Personalizada', tag: '#Avaliacao', desc: 'Plano completo combinando estética avançada e saúde integrativa.' }
         ]
       }
     };
@@ -178,13 +177,13 @@
 
     function showWaCategories() {
       addMsg(
-        'Olá! Seja bem-vinda à clínica da Dra. Patrícia Botelho ✨\n\nTemos 12 protocolos organizados por objetivo. Escolha uma categoria:\n\n1️⃣ Harmonização Facial (4 opções)\n2️⃣ Rejuvenescimento & Colágeno (4 opções)\n3️⃣ Ozonioterapia & Pele (4 opções)',
+        'Olá! Seja bem-vinda à clínica da Dra. Patrícia Botelho ✨\n\nAtendemos de segunda a sexta, sábados e domingos com horário marcado e flexível!\n\nEscolha uma categoria:\n\n1️⃣ Facial & Harmonização\n2️⃣ Corporal\n3️⃣ Ozonioterapia & Soroterapia',
         'bot'
       );
       setButtons([
-        { label: '1 • Harmonização', onClick: () => pickCategory('1') },
-        { label: '2 • Rejuvenescimento', onClick: () => pickCategory('2') },
-        { label: '3 • Ozônio & Pele', onClick: () => pickCategory('3') }
+        { label: '1 • Facial', onClick: () => pickCategory('1') },
+        { label: '2 • Corporal', onClick: () => pickCategory('2') },
+        { label: '3 • Ozônio & Soroterapia', onClick: () => pickCategory('3') }
       ]);
     }
 
@@ -237,10 +236,11 @@
     function askSchedule() {
       addMsg('2 - Quero agendar avaliação', 'user');
       setTimeout(() => {
-        addMsg('Perfeito! Qual o melhor período para você?\n\n1️⃣ Manhã\n2️⃣ Tarde', 'bot');
+        addMsg('Perfeito! Temos horários flexíveis (seg a sex, sábados e domingos com hora marcada).\n\nQual o melhor período para você?\n\n1️⃣ Manhã\n2️⃣ Tarde\n3️⃣ Horário facilitado / Fim de semana', 'bot');
         setButtons([
           { label: 'Manhã', onClick: () => finishSchedule('Manhã') },
-          { label: 'Tarde', onClick: () => finishSchedule('Tarde') }
+          { label: 'Tarde', onClick: () => finishSchedule('Tarde') },
+          { label: 'Flexível / Fim de semana', onClick: () => finishSchedule('Horário flexível / Fim de semana') }
         ]);
       }, 280);
     }
@@ -271,7 +271,7 @@
       } else {
         header.className = 'header wa';
         headerTitle.textContent = 'Dra. Patrícia Botelho';
-        headerSub.textContent = 'WhatsApp • 12 Procedimentos';
+        headerSub.textContent = 'WhatsApp • Procedimentos';
         chat.className = 'chat';
         tabWa.className = 'tab-btn active-wa';
         tabIg.className = 'tab-btn';

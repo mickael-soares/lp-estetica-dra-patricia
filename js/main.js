@@ -98,13 +98,13 @@ document.addEventListener('DOMContentLoaded', () => {
       renderLightbox(index);
       lightbox.classList.remove('hidden');
       lightbox.classList.add('flex');
-      document.body.style.overflow = 'hidden';
+      document.body.classList.add('overflow-hidden');
     };
 
     const closeLightbox = () => {
       lightbox.classList.add('hidden');
       lightbox.classList.remove('flex');
-      document.body.style.overflow = '';
+      document.body.classList.remove('overflow-hidden');
     };
 
     lightboxTriggers.forEach((trigger, index) => {

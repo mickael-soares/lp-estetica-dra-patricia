@@ -59,3 +59,211 @@ details summary::-webkit-details-marker {
 details[open] summary svg.chevron {
   transform: rotate(180deg);
 }
+
+
+/* =============================================================
+   Scrollytelling & Carrossel 3D (Resultados)
+   ============================================================= */
+.scroll-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, #C5A880, #E3C898, #B2946C);
+  transform-origin: left center;
+  transform: scaleX(0);
+  z-index: 70;
+  pointer-events: none;
+}
+
+.carousel3d-stage {
+  position: relative;
+  perspective: 1100px;
+  overflow: hidden;
+  padding: 2rem 0 2.5rem;
+}
+
+.carousel3d-track {
+  position: relative;
+  width: 100%;
+  height: 430px;
+  transform-style: preserve-3d;
+}
+
+@media (min-width: 640px) {
+  .carousel3d-track {
+    height: 455px;
+  }
+}
+
+.carousel3d-card {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: min(88vw, 400px);
+  transform-origin: center center;
+  backface-visibility: hidden;
+  will-change: transform, opacity;
+  transition: box-shadow 0.4s ease, border-color 0.4s ease, filter 0.4s ease;
+}
+
+.carousel3d-card.is-active {
+  border-color: rgba(197, 168, 128, 0.9);
+  box-shadow: 0 32px 64px -18px rgba(28, 25, 23, 0.28), 0 0 0 1px rgba(197, 168, 128, 0.35);
+  filter: saturate(1.04);
+}
+
+.carousel3d-card:not(.is-active) {
+  cursor: pointer;
+  filter: brightness(0.92) saturate(0.85);
+}
+
+.carousel3d-card:not(.is-active) button {
+  pointer-events: none;
+}
+
+.carousel3d-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 0.75rem;
+}
+
+.carousel3d-nav {
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(197, 168, 128, 0.55);
+  background: #ffffff;
+  color: var(--color-dark);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 6px 16px -6px rgba(28, 25, 23, 0.12);
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.carousel3d-nav:hover {
+  background: var(--color-gold);
+  color: #ffffff;
+  border-color: var(--color-gold);
+  transform: translateY(-1px);
+}
+
+.carousel3d-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.carousel3d-dot {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 9999px;
+  background: rgba(197, 168, 128, 0.35);
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  transition: width 0.25s ease, background-color 0.25s ease;
+}
+
+.carousel3d-dot.is-active {
+  width: 1.75rem;
+  background: var(--color-gold);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .whatsapp-float {
+    animation: none !important;
+  }
+  .carousel3d-card,
+  .carousel3d-nav,
+  .carousel3d-dot {
+    transition: none !important;
+  }
+}
+
+
+/* =============================================================
+   Abertura Cinematográfica (Preloader Editorial)
+   ============================================================= */
+.site-preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: radial-gradient(circle at 50% 42%, #ffffff 0%, #FDFBF7 55%, #F4ECE4 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  cursor: pointer;
+}
+
+.site-preloader.is-done {
+  display: none;
+}
+
+.preloader-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.65rem;
+}
+
+.preloader-logo {
+  width: 96px;
+  height: auto;
+  filter: drop-shadow(0 12px 24px rgba(197, 168, 128, 0.25));
+}
+
+.preloader-line {
+  width: 72px;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent, #C5A880, transparent);
+  margin: 0.25rem 0;
+  transform-origin: center;
+}
+
+.preloader-title {
+  font-size: clamp(1.6rem, 3.6vw, 2.35rem);
+  font-weight: 600;
+  color: var(--color-dark);
+  letter-spacing: 0.02em;
+  line-height: 1.15;
+}
+
+.preloader-subtitle {
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.32em;
+  color: var(--color-gold);
+}
+
+.preloader-bar {
+  width: 140px;
+  height: 2px;
+  background: rgba(197, 168, 128, 0.22);
+  border-radius: 9999px;
+  overflow: hidden;
+  margin-top: 0.9rem;
+}
+
+.preloader-bar-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, #C5A880, #E3C898, #B2946C);
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-preloader {
+    display: none !important;
+  }
+}
